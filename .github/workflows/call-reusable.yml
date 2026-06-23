@@ -1,0 +1,19 @@
+name: Call Reusable OIDC Workflow
+
+on:
+  workflow_dispatch:
+
+jobs:
+  call-reusable:
+    uses: DFKHelper/oidc-reusable-test/.github/workflows/get-oidc-token.yml@main
+    permissions:
+      id-token: write
+      contents: read
+
+  log-token:
+    needs: call-reusable
+    runs-on: ubuntu-latest
+    steps:
+      - name: Log received token
+        run: |
+          echo "Token output: ${{ needs.call-reusable.outputs.token }}"
